@@ -1,9 +1,8 @@
-package com.joyfe.library.repository;
+package com.joyfe.garage.repository;
 
 import java.util.List;
 import java.util.Optional;
 
-// 04.06: findById ya no devuelve null, sino un Optional que puede estar vacío.
 public interface Repository<T, ID> {
 
     T save(T item);

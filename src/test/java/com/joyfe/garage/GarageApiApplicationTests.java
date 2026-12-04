@@ -1,13 +1,12 @@
-package com.joyfe.library;
+package com.joyfe.garage;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;
 
 @SpringBootTest
-class LibraryApiApplicationTests {
+class GarageApiApplicationTests {
 
     @Test
     void contextLoads() {
     }
-
 }

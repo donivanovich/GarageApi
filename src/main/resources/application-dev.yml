@@ -3,6 +3,4 @@ server:
 
 logging:
   level:
-    com.joyfe.library: debug
-  file:
-    name: logs/library-api.log
+    com.joyfe.garage: debug
