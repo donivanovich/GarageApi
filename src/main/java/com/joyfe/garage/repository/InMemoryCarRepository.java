@@ -10,7 +10,6 @@ import java.util.Optional;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.atomic.AtomicLong;
 
-// Implementación en memoria segura con varios hilos: ConcurrentHashMap y AtomicLong.
 @Repository
 public class InMemoryCarRepository implements CarRepository {
 
@@ -33,12 +32,11 @@ public class InMemoryCarRepository implements CarRepository {
         return Optional.ofNullable(cars.get(id));
     }
 
-    // ConcurrentHashMap no guarda el orden de inserción: ordenamos por id
     @Override
     public List<Car> findAll() {
         return cars.values().stream()
-                .sorted(Comparator.comparing(Car::id))
-                .toList();
+            .sorted(Comparator.comparing(Car::id))
+            .toList();
     }
 
     @Override
@@ -54,7 +52,7 @@ public class InMemoryCarRepository implements CarRepository {
     @Override
     public List<Car> findByUserId(Long userId) {
         return findAll().stream()
-                .filter(car -> car.userId().equals(userId))
-                .toList();
+            .filter(car -> car.userId().equals(userId))
+            .toList();
     }
 }

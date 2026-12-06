@@ -17,7 +17,6 @@ import org.springframework.stereotype.Service;
 
 import java.util.List;
 
-// Reglas de negocio de los coches. Recibe y devuelve DTOs; no sabe nada de HTTP.
 @Service
 public class CarService {
 
@@ -37,9 +36,9 @@ public class CarService {
 
     public List<CarResponse> findAll(CarCategory category) {
         return carRepository.findAll().stream()
-                .filter(car -> category == null || car.category() == category)
-                .map(this::toResponse)
-                .toList();
+            .filter(car -> category == null || car.category() == category)
+            .map(this::toResponse)
+            .toList();
     }
 
     public CarResponse findById(Long id) {
@@ -49,8 +48,8 @@ public class CarService {
     public List<CarResponse> findByUserId(Long userId) {
         User owner = getOwner(userId);
         return carRepository.findByUserId(userId).stream()
-                .map(car -> carMapper.toResponse(car, owner))
-                .toList();
+            .map(car -> carMapper.toResponse(car, owner))
+            .toList();
     }
 
     public int countByUserId(Long userId) {
@@ -76,7 +75,7 @@ public class CarService {
 
     private Car getCar(Long id) {
         return carRepository.findById(id)
-                .orElseThrow(() -> new CarNotFoundException(id));
+            .orElseThrow(() -> new CarNotFoundException(id));
     }
 
     private User getOwner(Long userId) {
@@ -84,7 +83,7 @@ public class CarService {
             throw new UserNotFoundException(null);
         }
         return userRepository.findById(userId)
-                .orElseThrow(() -> new UserNotFoundException(userId));
+            .orElseThrow(() -> new UserNotFoundException(userId));
     }
 
     private CarResponse toResponse(Car car) {

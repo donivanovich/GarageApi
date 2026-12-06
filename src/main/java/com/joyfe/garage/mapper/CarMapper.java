@@ -9,14 +9,26 @@ import org.springframework.stereotype.Component;
 @Component
 public class CarMapper {
 
-    // El id no viene en la petición: lo recibe aparte
     public Car toEntity(Long id, CarRequest request) {
-        return new Car(id, request.brand(), request.model(), request.category(),
-                request.year(), request.horsepower(), request.userId());
+        return new Car(
+            id,
+            request.brand(),
+            request.model(),
+            request.category(),
+            request.year(),
+            request.horsepower(),
+            request.userId());
     }
 
     public CarResponse toResponse(Car car, User owner) {
-        return new CarResponse(car.id(), car.brand(), car.model(), car.category(),
-                car.year(), car.horsepower(), car.userId(), owner.username());
+        return new CarResponse(
+            car.id(),
+            car.brand(),
+            car.model(),
+            car.category(),
+            car.year(),
+            car.horsepower(),
+            car.userId(),
+            owner.username());
     }
 }

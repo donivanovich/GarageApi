@@ -20,7 +20,6 @@ import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 import java.net.URI;
 import java.util.List;
 
-// Solo HTTP: lee la petición, llama al servicio y construye la respuesta.
 @RestController
 @RequestMapping("/api/v1/users")
 public class UserController {
@@ -45,9 +44,9 @@ public class UserController {
     public ResponseEntity<UserResponse> create(@RequestBody UserRequest request) {
         UserResponse created = userService.create(request);
         URI location = ServletUriComponentsBuilder.fromCurrentRequest()
-                .path("/{id}")
-                .buildAndExpand(created.id())
-                .toUri();
+            .path("/{id}")
+            .buildAndExpand(created.id())
+            .toUri();
         return ResponseEntity.created(location).body(created);
     }
 

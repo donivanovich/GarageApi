@@ -20,7 +20,6 @@ import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 import java.net.URI;
 import java.util.List;
 
-// Solo HTTP: lee la petición, llama al servicio y construye la respuesta.
 @RestController
 @RequestMapping("/api/v1/cars")
 public class CarController {
@@ -31,7 +30,6 @@ public class CarController {
         this.carService = carService;
     }
 
-    // GET /api/v1/cars o GET /api/v1/cars?category=SPORTS
     @GetMapping
     public List<CarResponse> findAll(@RequestParam(required = false) CarCategory category) {
         return carService.findAll(category);
@@ -46,9 +44,9 @@ public class CarController {
     public ResponseEntity<CarResponse> create(@RequestBody CarRequest request) {
         CarResponse created = carService.create(request);
         URI location = ServletUriComponentsBuilder.fromCurrentRequest()
-                .path("/{id}")
-                .buildAndExpand(created.id())
-                .toUri();
+            .path("/{id}")
+            .buildAndExpand(created.id())
+            .toUri();
         return ResponseEntity.created(location).body(created);
     }
 

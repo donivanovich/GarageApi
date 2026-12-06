@@ -15,7 +15,6 @@ import org.springframework.stereotype.Service;
 
 import java.util.List;
 
-// Reglas de negocio de los usuarios. Recibe y devuelve DTOs; no sabe nada de HTTP.
 @Service
 public class UserService {
 
@@ -33,8 +32,8 @@ public class UserService {
 
     public List<UserResponse> findAll() {
         return userRepository.findAll().stream()
-                .map(userMapper::toResponse)
-                .toList();
+            .map(userMapper::toResponse)
+            .toList();
     }
 
     public UserResponse findById(Long id) {
@@ -57,10 +56,10 @@ public class UserService {
     public UserResponse replace(Long id, UserRequest request) {
         getUser(id);
         userRepository.findByUsername(request.username())
-                .filter(existing -> !existing.id().equals(id))
-                .ifPresent(existing -> {
-                    throw new UserAlreadyExistsException(request.username());
-                });
+            .filter(existing -> !existing.id().equals(id))
+            .ifPresent(existing -> {
+                throw new UserAlreadyExistsException(request.username());
+            });
         User updated = userRepository.save(userMapper.toEntity(id, request));
         log.info("Usuario actualizado: {} (id={})", updated.username(), updated.id());
         return userMapper.toResponse(updated);
@@ -78,6 +77,6 @@ public class UserService {
 
     private User getUser(Long id) {
         return userRepository.findById(id)
-                .orElseThrow(() -> new UserNotFoundException(id));
+            .orElseThrow(() -> new UserNotFoundException(id));
     }
 }
