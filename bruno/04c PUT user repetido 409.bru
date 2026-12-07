@@ -1,0 +1,21 @@
+meta {
+  name: 04c PUT user repetido 409
+  type: http
+  seq: 8
+}
+
+put {
+  url: http://localhost:8080/api/v1/users/6
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "username": "carlos_gt",
+    "city": "Granada",
+    "age": 28,
+    "level": "COLLECTOR",
+    "verified": true
+  }
+}

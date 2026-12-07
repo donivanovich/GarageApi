@@ -1,0 +1,22 @@
+meta {
+  name: 09b POST car usuario no existe 404
+  type: http
+  seq: 19
+}
+
+post {
+  url: http://localhost:8080/api/v1/cars
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "brand": "Ford",
+    "model": "Mustang GT",
+    "category": "SPORTS",
+    "year": 2022,
+    "horsepower": 450,
+    "userId": 999
+  }
+}

@@ -1,0 +1,21 @@
+meta {
+  name: 03a POST user 201
+  type: http
+  seq: 4
+}
+
+post {
+  url: http://localhost:8080/api/v1/users
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "username": "sofia_turbo",
+    "city": "Málaga",
+    "age": 27,
+    "level": "ENTHUSIAST",
+    "verified": true
+  }
+}
